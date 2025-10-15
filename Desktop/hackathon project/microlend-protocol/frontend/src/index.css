@@ -1,0 +1,421 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-sm border border-white/20 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300;
+  }
+
+  .gradient-bg {
+    @apply bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-semibold py-3 px-6 rounded-xl shadow-lg hover:shadow-xl transform hover:scale-105 transition-all duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-white/80 backdrop-blur-sm border border-gray-200 text-gray-700 font-semibold py-3 px-6 rounded-xl shadow-md hover:shadow-lg hover:bg-white/90 transform hover:scale-105 transition-all duration-200;
+  }
+
+  .btn-success {
+    @apply bg-gradient-to-r from-emerald-500 to-green-500 hover:from-emerald-600 hover:to-green-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-200;
+  }
+
+  .btn-warning {
+    @apply bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-600 hover:to-orange-600 text-white font-semibold py-2 px-4 rounded-lg shadow-md hover:shadow-lg transform hover:scale-105 transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all duration-200 bg-white/80 backdrop-blur-sm;
+  }
+
+  .tab-button {
+    @apply py-3 px-1 border-b-4 font-semibold text-sm transition-all duration-200 relative overflow-hidden;
+  }
+
+  .tab-button::before {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-1 bg-gradient-to-r from-blue-500 to-indigo-500 transition-all duration-300;
+  }
+
+  .tab-button.active::before {
+    @apply w-full;
+  }
+
+  .loan-card {
+    @apply bg-white/90 backdrop-blur-sm border border-gray-100 rounded-xl p-6 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1;
+  }
+
+  .status-badge {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold shadow-sm;
+  }
+
+  .status-active {
+    @apply bg-emerald-100 text-emerald-800 border border-emerald-200;
+  }
+
+  .status-pending {
+    @apply bg-amber-100 text-amber-800 border border-amber-200;
+  }
+
+  .status-repaid {
+    @apply bg-green-100 text-green-800 border border-green-200;
+  }
+
+  .animate-fade-in {
+    @apply opacity-0 animate-pulse;
+    animation: fadeIn 0.6s ease-out forwards;
+  }
+
+  .animate-slide-up {
+    @apply opacity-0;
+    animation: slideUp 0.8s ease-out 0.2s forwards;
+  }
+
+  .animate-bounce-gentle {
+    @apply animate-pulse;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceGentle {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(120%);
+    opacity: 0;
+    scale: 0.9;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+    scale: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideIn 0.5s ease-out forwards;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 rounded-full;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full hover:bg-gray-400 transition-colors;
+}
+
+/* Loading animation */
+.loading-dots {
+  display: inline-block;
+}
+
+.loading-dots::after {
+  content: '';
+  animation: loadingDots 1.5s infinite;
+}
+
+@keyframes loadingDots {
+  0%, 20% {
+    content: '';
+  }
+  40% {
+    content: '.';
+  }
+  60% {
+    content: '..';
+  }
+  80%, 100% {
+    content: '...';
+  }
+}
+
+/* Pulse animation for active elements */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.animate-pulse-custom {
+  @apply animate-pulse;
+}
+
+/* Gradient text */
+.gradient-text {
+  @apply bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 bg-clip-text text-transparent;
+}
+
+/* Hover effects for interactive elements */
+.hover-lift {
+  @apply transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl;
+}
+
+/* Focus styles for accessibility */
+.focus-ring {
+  @apply focus:outline-none focus:ring-4 focus:ring-blue-500/20 focus:border-blue-500;
+}
+
+/* Mobile optimizations */
+@media (max-width: 768px) {
+  .glass-card {
+    @apply mx-4 rounded-xl;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply w-full py-4 text-base;
+  }
+}
+
+/* ========================================
+    LIGHT THEME ONLY - CLEAN & SIMPLE
+    ======================================== */
+
+/* CSS Custom Properties for light theme */
+:root {
+   /* Light theme colors */
+   --bg-primary: 248 250 252; /* blue-50 */
+   --bg-secondary: 238 242 255; /* indigo-50 */
+   --bg-tertiary: 196 181 253; /* purple-50 */
+
+   --glass-bg: 255 255 255;
+   --glass-border: 255 255 255;
+   --glass-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+   --text-primary: 31 41 55; /* gray-800 */
+   --text-secondary: 75 85 99; /* gray-600 */
+   --text-muted: 107 114 128; /* gray-500 */
+
+   --border-primary: 229 231 235; /* gray-200 */
+   --border-secondary: 156 163 175; /* gray-400 */
+
+   --accent-blue: 37 99 235; /* blue-600 */
+   --accent-indigo: 79 70 229; /* indigo-600 */
+   --accent-purple: 147 51 234; /* purple-600 */
+   --accent-emerald: 16 185 129; /* emerald-500 */
+   --accent-amber: 245 158 11; /* amber-500 */
+}
+
+/* Clean light theme transitions */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+/* ========================================
+   STARKNET WALLET CONNECTION MODAL OVERRIDES
+   ======================================== */
+
+/* Override get-starknet modal width and layout */
+.starknet-modal,
+[data-starknet-modal],
+.wallet-selector-modal {
+  width: 400px !important;
+  max-width: 90vw !important;
+}
+
+/* Wallet option styling - icons on left, text on right */
+.wallet-option {
+  display: flex !important;
+  align-items: center !important;
+  gap: 12px !important;
+  padding: 16px !important;
+}
+
+.wallet-option-icon {
+  order: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+.wallet-option-text {
+  order: 2 !important;
+  text-align: left !important;
+}
+
+.wallet-option-name {
+  font-weight: 600 !important;
+  margin-bottom: 4px !important;
+}
+
+.wallet-option-description {
+  font-size: 0.875rem !important;
+  opacity: 0.8 !important;
+}
+
+/* Modal header styling */
+.modal-header {
+  text-align: center !important;
+  padding-bottom: 20px !important;
+}
+
+.modal-title {
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  margin-bottom: 8px !important;
+}
+
+/* Responsive modal */
+@media (max-width: 480px) {
+  .starknet-modal,
+  [data-starknet-modal],
+  .wallet-selector-modal {
+    width: 95vw !important;
+    max-width: 95vw !important;
+    margin: 10px !important;
+  }
+
+  .wallet-option {
+    padding: 12px !important;
+  }
+}
+
+/* ========================================
+  PARTICLE BACKGROUND SYSTEM
+  ======================================== */
+
+@keyframes particle-float {
+ 0% { transform: translateY(0px) translateX(0px); opacity: 0.7; }
+ 33% { transform: translateY(-30px) translateX(10px); opacity: 1; }
+ 66% { transform: translateY(-60px) translateX(-5px); opacity: 0.8; }
+ 100% { transform: translateY(-90px) translateX(15px); opacity: 0.6; }
+}
+
+@keyframes float {
+ 0%, 100% { transform: translateY(0px) rotate(0deg); }
+ 25% { transform: translateY(-10px) rotate(1deg); }
+ 50% { transform: translateY(-5px) rotate(-1deg); }
+ 75% { transform: translateY(-15px) rotate(0.5deg); }
+}
+
+@keyframes glow {
+ 0%, 100% { box-shadow: 0 0 5px rgba(147, 51, 234, 0.3); }
+ 50% { box-shadow: 0 0 20px rgba(147, 51, 234, 0.6), 0 0 30px rgba(59, 130, 246, 0.4); }
+}
+
+@keyframes gradient-shift {
+ 0% { background-position: 0% 50%; }
+ 50% { background-position: 100% 50%; }
+ 100% { background-position: 0% 50%; }
+}
+
+/* Enhanced particle styles */
+.particle {
+ animation: particle-float 6s ease-in-out infinite;
+ pointer-events: none;
+ mix-blend-mode: screen;
+ will-change: transform;
+}
+
+.particle:nth-child(odd) {
+ animation-delay: -2s;
+ animation-duration: 8s;
+}
+
+.particle:nth-child(even) {
+ animation-delay: -4s;
+ animation-duration: 7s;
+}
+
+/* Particle connection lines */
+.connection-line {
+ stroke: rgba(147, 51, 234, 0.2);
+ stroke-width: 1;
+ opacity: 0.6;
+}
+
+/* Enhanced gradient animations - Disabled to preserve original background */
+
+/* Floating elements */
+.floating-element {
+ animation: float 6s ease-in-out infinite;
+}
+
+.floating-element:nth-child(1) { animation-delay: 0s; }
+.floating-element:nth-child(2) { animation-delay: 2s; }
+.floating-element:nth-child(3) { animation-delay: 4s; }
+
+/* Enhanced hover effects */
+.hover-lift:hover {
+ transform: translateY(-5px) scale(1.02);
+ box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+ transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Performance optimizations */
+.particle-background {
+ will-change: transform;
+ contain: layout style paint;
+}
+
+/* Responsive particle scaling */
+@media (max-width: 768px) {
+ .particle {
+   animation-duration: 4s;
+ }
+
+ .floating-element {
+   animation-duration: 4s;
+ }
+}
+
+/* Enhanced glass morphism for particles */
+.particle-glass {
+ backdrop-filter: blur(16px) saturate(180%);
+ -webkit-backdrop-filter: blur(16px) saturate(180%);
+ background: rgba(255, 255, 255, 0.1);
+ border: 1px solid rgba(255, 255, 255, 0.2);
+ box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
+
+/* Light theme particle glass effects */
+.particle-glass {
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+}
